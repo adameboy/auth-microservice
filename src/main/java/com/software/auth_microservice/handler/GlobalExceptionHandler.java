@@ -56,7 +56,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return new ResponseEntity<>(problem, headers, status);
     }
 
-    @ExceptionHandler({ RuntimeException.class })
+    @ExceptionHandler(Exception.class)
     public ProblemDetail handleException(RuntimeException ex, HttpServletRequest request) {
         String errorId = UUID.randomUUID().toString();
         log.error("ErrorId: {} - Unexpected error", errorId, ex);
